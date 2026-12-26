@@ -1,1 +1,42 @@
-# learnhub
+# LearnHub
+
+Online course platform. DevOps final project, Info5 UPF 2026-2027.
+
+## Run it on your computer
+
+You need Java 21, Maven and Docker. These commands are for Windows PowerShell.
+
+```powershell
+docker run -d --name learnhub-db -e POSTGRES_DB=learnhub -e POSTGRES_USER=learnhub -e POSTGRES_PASSWORD=choose-a-password -p 5432:5432 postgres:16
+$env:DB_PASSWORD="choose-a-password"
+mvn spring-boot:run
+```
+
+Health check: http://localhost:8080/actuator/health
+
+## Test
+
+```powershell
+mvn clean verify
+```
+
+Coverage report: `target/site/jacoco/index.html`
+
+## API
+
+| Method | URL |
+| --- | --- |
+| GET, POST | /api/categories |
+| GET, PUT, DELETE | /api/categories/{id} |
+| GET, POST | /api/courses |
+| GET, PUT, DELETE | /api/courses/{id} |
+
+Example bodies:
+
+```json
+{ "name": "DevOps" }
+```
+
+```json
+{ "title": "Docker", "level": "BEGINNER", "categoryId": 1, "prerequisiteIds": [] }
+```
