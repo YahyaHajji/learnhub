@@ -30,6 +30,11 @@ Coverage report: `target/site/jacoco/index.html`
 | GET, PUT, DELETE | /api/categories/{id} |
 | GET, POST | /api/courses |
 | GET, PUT, DELETE | /api/courses/{id} |
+| GET, POST | /api/learners |
+| GET, PUT, DELETE | /api/learners/{id} |
+| GET, POST | /api/enrollments |
+| GET, DELETE | /api/enrollments/{id} |
+| PATCH | /api/enrollments/{id}/progress |
 
 Example bodies:
 
@@ -39,4 +44,16 @@ Example bodies:
 
 ```json
 { "title": "Docker", "level": "BEGINNER", "categoryId": 1, "prerequisiteIds": [] }
+```
+
+```json
+{ "firstName": "Sara", "lastName": "Alami", "email": "sara@example.com" }
+```
+
+```json
+{ "learnerId": 1, "courseId": 1 }
+```
+
+```json
+{ "progress": 50 }
 ```
