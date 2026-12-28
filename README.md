@@ -14,6 +14,8 @@ mvn spring-boot:run
 
 Health check: http://localhost:8080/actuator/health
 
+Swagger: http://localhost:8080/swagger-ui.html
+
 ## Test
 
 ```powershell
@@ -35,6 +37,14 @@ Coverage report: `target/site/jacoco/index.html`
 | GET, POST | /api/enrollments |
 | GET, DELETE | /api/enrollments/{id} |
 | PATCH | /api/enrollments/{id}/progress |
+
+Search courses (each filter is optional): `GET /api/courses?title=docker&level=BEGINNER&categoryId=1`
+
+Errors (400, 404, 409, 500) always have the same shape:
+
+```json
+{ "timestamp": "2026-12-28T17:00:00Z", "status": 404, "error": "Not Found", "message": "Learner not found: 9", "path": "/api/learners/9" }
+```
 
 Example bodies:
 
