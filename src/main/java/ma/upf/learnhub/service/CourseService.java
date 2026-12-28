@@ -1,10 +1,12 @@
 package ma.upf.learnhub.service;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import ma.upf.learnhub.domain.Category;
 import ma.upf.learnhub.domain.Course;
+import ma.upf.learnhub.domain.Level;
 import ma.upf.learnhub.dto.CourseRequest;
 import ma.upf.learnhub.dto.CourseResponse;
 import ma.upf.learnhub.exception.BadRequestException;
@@ -12,7 +14,9 @@ import ma.upf.learnhub.exception.ConflictException;
 import ma.upf.learnhub.exception.NotFoundException;
 import ma.upf.learnhub.repository.CategoryRepository;
 import ma.upf.learnhub.repository.CourseRepository;
+import ma.upf.learnhub.repository.CourseSpecifications;
 import ma.upf.learnhub.repository.EnrollmentRepository;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,8 +35,18 @@ public class CourseService {
     }
 
     @Transactional(readOnly = true)
-    public List<CourseResponse> findAll() {
-        return courses.findAll().stream().map(CourseResponse::from).toList();
+    public List<CourseResponse> search(String title, Level level, Long categoryId) {
+        List<Specification<Course>> filters = new ArrayList<>();
+        if (title != null && !title.isBlank()) {
+            filters.add(CourseSpecifications.titleContains(title));
+        }
+        if (level != null) {
+            filters.add(CourseSpecifications.hasLevel(level));
+        }
+        if (categoryId != null) {
+            filters.add(CourseSpecifications.inCategory(categoryId));
+        }
+        return courses.findAll(Specification.allOf(filters)).stream().map(CourseResponse::from).toList();
     }
 
     @Transactional(readOnly = true)
