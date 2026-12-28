@@ -1,7 +1,7 @@
 # LearnHub
 
 Online course platform. DevOps final project, Info5 UPF 2026-2027.
-
+## change from mouad
 ## Run it on your computer
 
 You need Java 21, Maven and Docker. These commands are for Windows PowerShell.
