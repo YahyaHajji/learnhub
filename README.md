@@ -66,15 +66,15 @@ Save the actual screenshots in `docs/proofs/` using the following paths. The ima
 
 ### Postman — Category created
 
-![Category created](Category_created.png)
+![Category created](images/Category_created.png)
 
 ### Postman — Course created
 
-![Course created](Course_created.png)
+![Course created](images/Course_created.png)
 
 ### Postman — Course found
 
-![Course found](Course_found.png)
+![Course found](images/Course_found.png)
 
 ## Test
 
