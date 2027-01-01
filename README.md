@@ -17,6 +17,65 @@ Health check: http://localhost:8080/actuator/health
 
 Swagger: http://localhost:8080/swagger-ui.html
 
+## LH-7 — Integration tests
+
+LH-7 verifies the LearnHub REST API with Spring Boot, MockMvc, JUnit 5 and a real PostgreSQL 16 database managed by Testcontainers. Docker Desktop must be running.
+
+- `CourseIntegrationTest` covers course CRUD, search and HTTP errors.
+- `CategoryIntegrationTest` covers category CRUD and conflicts.
+- `LearnerIntegrationTest` covers learner CRUD and email uniqueness.
+- `EnrollmentIntegrationTest` covers enrollment, prerequisites and progress.
+- Service unit tests use Mockito to check business rules.
+
+Run the integration tests from the project root.
+
+```powershell
+mvn "-Dtest=*IntegrationTest" test
+```
+
+## LH-8 — Quality gate
+
+LH-8 focuses on automated quality checks and API verification.
+
+- JaCoCo checks a minimum of 70% line coverage for `ma.upf.learnhub.service`.
+- Checkstyle checks Java code during Maven verification.
+- The Postman collection covers category creation and course create, read, update, search and delete.
+- Newman runs the collection in GitHub Actions after PostgreSQL and the application are ready.
+- The CI job is named `build`.
+
+Run the full Maven quality checks and open the coverage report.
+
+```powershell
+mvn clean verify
+Start-Process target/site/jacoco/index.html
+```
+
+With PostgreSQL and Spring Boot running, execute the collection using Newman.
+
+```powershell
+newman run postman/learnhub.postman_collection.json
+```
+
+## Testing evidence
+
+Save the actual screenshots in `docs/proofs/` using the following paths. The images appear once the files have been added.
+
+### JaCoCo — Service coverage
+
+![JaCoCo service coverage](images/Jacoco.png)
+
+### Postman — Category created
+
+![Category created](images/Category_created.png)
+
+### Postman — Course created
+
+![Course created](images/Course_created.png)
+
+### Postman — Course found
+
+![Course found](images/Course_found.png)
+
 ## Test
 
 ```powershell
