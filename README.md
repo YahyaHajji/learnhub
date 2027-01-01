@@ -62,19 +62,19 @@ Save the actual screenshots in `docs/proofs/` using the following paths. The ima
 
 ### JaCoCo — Service coverage
 
-![JaCoCo service coverage](docs/proofs/jacoco-report.png)
+![JaCoCo service coverage](images/Jacoco.png)
 
 ### Postman — Category created
 
-![Category created](docs/proofs/category-created.png)
+![Category created](Category_created.png)
 
 ### Postman — Course created
 
-![Course created](docs/proofs/course-created.png)
+![Course created](Course_created.png)
 
 ### Postman — Course found
 
-![Course found](docs/proofs/course-found.png)
+![Course found](Course_found.png)
 
 ## Test
 
